@@ -1,31 +1,69 @@
-html {
-  font-size: 14px;
+*{box-sizing:border-box}
+:root{--ink:#190937;--lime:#c0ff00;--pink:#ff38ba;--cyan:#28fff5}
+body{margin:0;color:white;background-color:#300080;background-image:linear-gradient(#9343f155 1px,transparent 1px),linear-gradient(90deg,#9343f155 1px,transparent 1px);background-size:35px 35px;font: bold 16px Verdana,Arial,sans-serif;padding-bottom:72px}
+.container{max-width:1160px;width:94%;padding:0}
+header,footer{background:var(--ink);border-bottom:3px solid var(--pink)}
+header .container,footer .container,nav,.account,.bar{display:flex;align-items:center;gap:20px;justify-content:space-between}
+header .container{min-height:74px}
+nav,.account{font-size:14px}
+a{color:inherit;text-decoration:none}
+a:hover,.active{color:var(--lime);text-decoration:underline}
+.brand{font:italic 1000 23px Arial;color:white;text-shadow:2px 2px #ff1fad}
+.brand i{color:var(--pink);text-shadow:2px 2px white;margin-right:6px}
+footer{position:fixed;bottom:0;width:100%;border-top:2px solid var(--cyan);z-index:4;font: bold 14px monospace}
+footer .container{height:42px}
+footer a:first-of-type{margin-left:auto}
+footer i{font-size:21px;color:var(--cyan)}
+main{margin:24px auto}
+button,.key,.btn-primary{display:inline-block;background:var(--lime);border:2px solid var(--ink);color:var(--ink);font-weight:900;padding:8px 14px;box-shadow:inset 2px 2px white,inset -3px -3px #0004,3px 3px var(--ink);cursor:pointer}
+button:hover,.key:hover,.btn-primary:hover{background:#ffff00;color:black;transform:translateY(-2px);text-decoration:none}
+.window,.paper{border:3px solid var(--ink);background:#ccc;box-shadow:5px 5px var(--ink),inset 2px 2px white,inset -2px -2px #777;padding:5px}
+.bar{background:linear-gradient(90deg,#1d0792,#396bff);font:bold 16px monospace;padding:4px 8px;min-height:32px}
+#fx{padding:0;width:27px;background:silver;box-shadow:inset 2px 2px white}
+.scene{height:clamp(380px,37vw,465px);background:center/100% 100% url(/images/paradise.svg);text-align:center;position:relative;display:grid;place-content:center;justify-items:center;overflow:hidden}
+.scene b{background:var(--ink);color:var(--cyan);padding:5px 14px;letter-spacing:3px;font: bold 17px monospace}
+.scene h1{font:italic 1000 clamp(80px,9vw,125px)/.87 'Arial Black',Arial,sans-serif;letter-spacing:-.07em;transform:rotate(-6deg);color:#fff735;-webkit-text-stroke:2px var(--ink);text-shadow:3px 4px white,7px 8px #f50091,10px 12px var(--ink);margin:10px 0 38px}
+.big{font:bold 23px Verdana;padding:13px 28px;box-shadow:inset 3px 3px white,5px 5px var(--ink)}
+.smile,.promo{position:absolute;animation:wobble 1.5s ease-in-out infinite alternate}
+.smile{width:9%;left:21%;top:20%;transform:rotate(-20deg)}
+.promo{right:16%;top:42%;width:155px;height:155px;transform:rotate(13deg);background:#ff35ac;color:#16012f;font:1000 30px Arial;clip-path:polygon(100% 50%,89.23141121612922% 57.80361288064513%,96.19397662556435% 69.13417161825448%,83.25878449210181% 72.22280932078408%,85.35533905932738% 85.35533905932738%,72.2228093207841% 83.25878449210181%,69.1341716182545% 96.19397662556435%,57.80361288064513% 89.23141121612922%,50% 100%,42.196387119354874% 89.23141121612922%,30.865828381745512% 96.19397662556435%,27.77719067921592% 83.25878449210182%,14.64466094067263% 85.35533905932738%,16.74121550789819% 72.22280932078408%,3.806023374435661% 69.1341716182545%,10.768588783870783% 57.80361288064515%,0% 50.00000000000001%,10.768588783870783% 42.19638711935487%,3.806023374435661% 30.865828381745516%,16.741215507898183% 27.77719067921592%,14.644660940672615% 14.64466094067263%,27.777190679215913% 16.74121550789819%,30.865828381745484% 3.806023374435675%,42.19638711935485% 10.76858878387079%,49.99999999999999% 0%,57.80361288064513% 10.768588783870783%,69.1341716182545% 3.806023374435668%,72.22280932078408% 16.741215507898183%,85.35533905932738% 14.644660940672615%,83.25878449210181% 27.777190679215913%,96.19397662556432% 30.86582838174548%,89.2314112161292% 42.19638711935485%);padding:0}
+.promo small{font-size:18px}
+@keyframes wobble{to{translate:0 -12px;rotate:9deg}}
+.ticker{margin:22px 0 26px;background:#ffed00;border:3px solid var(--ink);color:var(--ink);overflow:hidden;font:bold 20px/42px monospace;box-shadow:4px 4px var(--ink)}
+.ticker div{white-space:nowrap;width:max-content;animation:scroll 22s linear infinite}
+@keyframes scroll{to{transform:translateX(-40%)}}
+.paused *{animation-play-state:paused!important}
+#services{text-align:center;font:italic 1000 42px Arial;color:#fff;text-shadow:3px 3px var(--pink),5px 5px #111;margin:22px auto;scroll-margin:20px}
+.catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cardbody{text-align:center;color:var(--ink);padding:24px 15px;background:#ff95dd;min-height:300px}
+article:nth-child(2) .cardbody{background:#58fff2}
+article:nth-child(3) .cardbody{background:#ffea57}
+.cardbody i{font-size:62px;color:#9226ed;filter:drop-shadow(3px 4px white);margin-bottom:14px}
+.cardbody h3{font-weight:900}
+.cardbody p{min-height:56px;font-weight:500}
+.cardbody strong{display:block;margin-bottom:18px}
+.paper,aside{color:var(--ink);background:#fff4fc;padding:24px;margin:26px auto}
+.paper a,aside a{color:#5500ac;text-decoration:underline}
+.paper a:hover,aside a:hover{color:#bf006f}
+.paper form{margin:15px 0}
+select,.demo label{padding:8px;margin:5px}
+.account details,header details{position:relative}
+aside{position:absolute;right:0;top:24px;z-index:6;border:3px solid;display:grid;gap:16px}
+dialog::backdrop{background:#160446aa}
+dialog.paper{margin:auto}
+@media(max-width:980px){
+header .container{flex-wrap:wrap;gap:12px;padding:12px 0}
+nav{order:3;width:100%;justify-content:center}
+.promo{right:7%}.smile{left:12%}
+.catalog{grid-template-columns:1fr}
 }
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
-body {
-  margin-bottom: 60px;
-}
-
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
-}
-
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+@media(max-width:650px){
+.brand{font-size:16px}.account,nav,footer{font-size:11px;gap:8px}
+.account .key{padding:6px}.scene{height:340px;background-size:145% 100%}
+.scene h1{font-size:18vw;-webkit-text-stroke:1px;letter-spacing:-.08em}
+.scene b{font-size:12px;letter-spacing:1px}
+.promo{right:0;top:61%;width:75px;height:75px;font-size:15px}.promo small{font-size:9px}
+.smile{left:4%;top:18%}.big{font-size:16px;padding:10px}
+footer .container{gap:9px}footer i{font-size:15px}.paper{padding:14px}
+#services{font-size:30px}
 }

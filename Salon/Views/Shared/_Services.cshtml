@@ -1,0 +1,23 @@
+@model Massage[]
+<h2 id="services">✦ Наши услуги ✦</h2>
+<div class="catalog">
+@foreach(var m in Model)
+{
+    <article id="service@m.Id" class="window">
+        <div class="bar">0@(m.Id). @m.Name <span>_ □ ×</span></div>
+        <div class="cardbody">
+            <i class="fa-solid fa-@(m.Icon == "lotus" ? "spa" : m.Icon)"></i>
+            <h3>@m.Name</h3>
+            <p>@m.Description</p>
+            <strong>@m.Minutes мин · @m.Price ₽</strong>
+            @if (User.Identity!.IsAuthenticated) {
+                <form method="post" asp-area="" asp-controller="Cart" asp-action="Add">
+                    <button name="service" value="@m.Id">В корзину +</button>
+                </form>
+            } else {
+                <a class="key" asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="/Product#service@m.Id">Войти и записаться</a>
+            }
+        </div>
+    </article>
+}
+</div>

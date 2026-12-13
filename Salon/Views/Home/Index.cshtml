@@ -1,8 +1,26 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
-}
-
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+@{ ViewData["Wide"] = true; }
+<section class="window">
+<div class="bar"><span>💾 salon.exe</span><button id="fx" aria-label="Остановить эффекты">Ⅱ</button></div>
+<div class="scene">
+<b>★ МАССАЖНЫЙ САЛОН ★</b>
+<h1>Нежные<br>Ручки</h1>
+<a class="key big" href="#services">Записаться <i class="fa-solid fa-arrow-right"></i></a>
+<img class="smile" src="/images/avatar.svg" alt="">
+<button class="promo" onclick="document.querySelector('dialog').showModal()">ХИТ!<br><small>от 1500 ₽</small></button>
+</div></section>
+<div class="ticker"><div>@for(int i=0;i<5;i++){<span>★ СНИМАЕМ СТРЕСС &nbsp; ♥ &nbsp; РАЗМИНАЕМ СПИНКИ &nbsp; ✦ &nbsp; ЕЖЕДНЕВНО С 10 ДО 20 &nbsp; </span>}</div></div>
+<partial name="_Services" model="Massage.All"/>
+<dialog class="paper"><h2>★ Спина и шея ★</h2><p>Полчаса отдыха за 1500 ₽</p>
+<form method="dialog"><button>Закрыть</button> <a href="#service3" onclick="this.closest('dialog').close()">К услуге</a></form></dialog>
+<details class="paper"><summary>@ViewData["Text"]</summary>
+<ol type="A">@for(int i=0;i<Massage.All.Length;i++){<li>@Massage.All[i].Name</li>}</ol>
+<h2>Форма</h2>
+<form method="post" action="/demo" class="demo">
+<label><input name="oil" type="checkbox"> Масло</label>
+<label><input name="music" type="checkbox"> Музыка</label><br>
+<label><input name="pressure" value="0" type="radio" checked> Мягко</label>
+<label><input name="pressure" value="1" type="radio" > Средне</label>
+<label><input name="pressure" value="2" type="radio" > Сильно</label>
+<label class="d-block">Логин <input class="form-control" name="login" placeholder="Учебный логин"></label>
+<label class="d-block">Пароль <input type="password" class="form-control" name="password" placeholder="Только тестовые данные"></label>
+<select name="service" asp-items='@(ViewData["Lst"] as Microsoft.AspNetCore.Mvc.Rendering.SelectList)' aria-label="Массаж"></select><button>Отправить</button></form></details>

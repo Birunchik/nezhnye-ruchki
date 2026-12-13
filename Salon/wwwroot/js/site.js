@@ -1,4 +1,10 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
-
-// Write your JavaScript code.
+const fx = document.querySelector('#fx');
+if (fx) {
+    function pause(value) {
+        document.body.classList.toggle('paused', value);
+        fx.textContent = value ? '▶' : 'Ⅱ';
+        fx.setAttribute('aria-label', value ? 'Включить эффекты' : 'Остановить эффекты');
+    }
+    pause(matchMedia('(prefers-reduced-motion: reduce)').matches);
+    fx.onclick = () => pause(!document.body.classList.contains('paused'));
+}
