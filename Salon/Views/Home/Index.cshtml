@@ -9,6 +9,15 @@
 <button class="promo" onclick="document.querySelector('dialog').showModal()">ХИТ!<br><small>от 1500 ₽</small></button>
 </div></section>
 <div class="ticker"><div>@for(int i=0;i<5;i++){<span>★ СНИМАЕМ СТРЕСС &nbsp; ♥ &nbsp; РАЗМИНАЕМ СПИНКИ &nbsp; ✦ &nbsp; ЕЖЕДНЕВНО С 10 ДО 20 &nbsp; </span>}</div></div>
+<section class="window team" aria-labelledby="team-title">
+    <div class="bar">♫ masters.exe <span aria-hidden="true">_ □ ×</span></div>
+    <div class="team-heading">
+        <h2 id="team-title">Наши действующие мастера</h2>
+        <a class="key team-link" href="#services">К услугам ↓</a>
+    </div>
+    <img src="/images/masters.png" width="2172" height="724" alt="Героини K-ON! в форме салона">
+    <div class="names"><span>Юи</span><span>Мио</span><span>Рицу</span><span>Цумуги</span><span>Адзуса</span></div>
+</section>
 <partial name="_Services" model="Massage.All"/>
 <dialog class="paper"><h2>★ Спина и шея ★</h2><p>Полчаса отдыха за 1500 ₽</p>
 <form method="dialog"><button>Закрыть</button> <a href="#service3" onclick="this.closest('dialog').close()">К услуге</a></form></dialog>
