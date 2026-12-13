@@ -3,7 +3,7 @@
 <div class="catalog">
 @foreach(var m in Model)
 {
-    <article id="service@m.Id" class="window">
+    <article id="service@(m.Id)" class="window">
         <div class="bar">0@(m.Id). @m.Name <span>_ □ ×</span></div>
         <div class="cardbody">
             <i class="fa-solid fa-@(m.Icon == "lotus" ? "spa" : m.Icon)"></i>
@@ -15,7 +15,7 @@
                     <button name="service" value="@m.Id">В корзину +</button>
                 </form>
             } else {
-                <a class="key" asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="/Product#service@m.Id">Войти и записаться</a>
+                <a class="key" asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="/Product#service@(m.Id)">Войти и записаться</a>
             }
         </div>
     </article>

@@ -1,0 +1,14 @@
+@page
+@model Salon.Account.RegisterModel
+<h1>Регистрация</h1>
+<form method="post" style="max-width:440px">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <label asp-for="Email">Электронная почта</label>
+    <input asp-for="Email" class="form-control mb-3" required autocomplete="username">
+    <label asp-for="Password">Пароль (минимум 6 символов)</label>
+    <input asp-for="Password" type="password" class="form-control mb-3" required autocomplete="new-password">
+    <label asp-for="Confirm">Повторите пароль</label>
+    <input asp-for="Confirm" type="password" class="form-control mb-3" required autocomplete="new-password">
+    <button>Зарегистрироваться</button>
+</form>
+<a asp-page="Login">Уже есть аккаунт? Войти</a>

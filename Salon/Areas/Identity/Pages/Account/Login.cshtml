@@ -1,0 +1,13 @@
+@page
+@model Salon.Account.LoginModel
+<h1>Войти</h1>
+<form method="post" style="max-width:440px">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <label asp-for="Email">Электронная почта</label>
+    <input asp-for="Email" class="form-control mb-3" required autocomplete="username">
+    <label asp-for="Password">Пароль </label>
+    <input asp-for="Password" type="password" class="form-control mb-3" required autocomplete="current-password">
+    
+    <button>Войти</button>
+</form>
+<a asp-page="Register">Создать аккаунт</a>
