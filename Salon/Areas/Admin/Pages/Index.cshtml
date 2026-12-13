@@ -1,0 +1,10 @@
+@page
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Roles = "admin")]
+@inject Salon.Data.ApplicationDbContext Db
+<h1>Расписание салона</h1>
+@foreach (var a in Db.Appointments.Where(a => a.Slot != null).OrderBy(a => a.Slot))
+{
+    <p>@a.Slot — @Salon.Models.Massage.Get(a.Service).Name — @a.Owner</p>
+}
+@if (!Db.Appointments.Any(a => a.Slot != null)) { <p>Пока нет записей.</p> }

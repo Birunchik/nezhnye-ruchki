@@ -1,0 +1,21 @@
+@model List<Salon.Data.Appointment>
+<h1>Корзина</h1>
+<p>@TempData["Notice"]</p>
+@if (Model.Count == 0) { <p>Пока пусто. <a href="/Product">Выбрать массаж</a></p> }
+@foreach (var item in Model)
+{
+    var m = Massage.Get(item.Service);
+    <h3>@m.Name · @m.Price ₽</h3>
+    <form asp-action="Book" method="post">
+        <input type="hidden" name="id" value="@item.Id">
+        <select name="slot" required aria-label="Дата и время">
+            <option value="">Выберите время</option>
+            @foreach (DateTime slot in ViewBag.Slots)
+            {
+                <option value="@slot.ToString("yyyy-MM-ddTHH:mm")">@slot.ToString("dd.MM в HH:mm")</option>
+            }
+        </select>
+        <button>Записаться</button>
+        <button formnovalidate asp-action="Remove">Убрать</button>
+    </form>
+}

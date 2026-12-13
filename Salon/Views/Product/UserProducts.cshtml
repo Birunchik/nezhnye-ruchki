@@ -1,0 +1,8 @@
+@model List<Salon.Data.Appointment>
+<h1>Мои записи</h1>
+@if (!Model.Any()) { <p>Вы ещё не записывались.</p> }
+@foreach (var a in Model)
+{
+    <p>@a.Slot?.ToString("dd.MM.yyyy HH:mm") — @Massage.Get(a.Service).Name</p>
+}
+<a href="/Product">Выбрать массаж</a>
