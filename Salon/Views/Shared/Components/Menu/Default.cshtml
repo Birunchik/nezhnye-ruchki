@@ -1,0 +1,11 @@
+@model IEnumerable<Salon.Components.MenuItem>
+<nav>
+@foreach (var item in Model)
+{
+    if(item.IsPage) {
+        <a class="@item.Active" asp-area="@item.Area" asp-page="@item.Page">@item.Text</a>
+    } else {
+        <a class="@item.Active" asp-area="" asp-controller="@item.Controller" asp-action="@item.Action">@item.Text</a>
+    }
+}
+</nav>

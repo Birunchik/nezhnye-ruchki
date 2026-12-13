@@ -1,0 +1,2 @@
+@model List<Massage>
+<a asp-area="" asp-controller="Cart" asp-action="Index"><i class="fas fa-shopping-cart"></i> @Model.Sum(m => m.Price) ₽ (@Model.Count)</a>
