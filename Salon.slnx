@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Salon.DAL/Salon.DAL.csproj" />
+  <Project Path="Salon/Salon.csproj" />
+</Solution>
