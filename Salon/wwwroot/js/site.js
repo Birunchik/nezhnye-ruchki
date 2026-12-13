@@ -8,3 +8,20 @@ if (fx) {
     pause(matchMedia('(prefers-reduced-motion: reduce)').matches);
     fx.onclick = () => pause(!document.body.classList.contains('paused'));
 }
+
+for (const form of document.querySelectorAll('.booking')) {
+    const times = JSON.parse(document.querySelector('#times').textContent);
+    const {masterId, slot} = form.elements;
+    function updateTimes() {
+        const slots = times[masterId.value] || [];
+        slot.disabled = form.querySelector('.confirm').disabled = !slots.length;
+        const empty = masterId.value && !slots.length;
+        slot.replaceChildren(new Option(empty ? 'Нет мест на неделю' : 'Выберите время', ''));
+        for (const value of slots) {
+            const label = value.slice(8,10) + '.' + value.slice(5,7) + ' в ' + value.slice(11,16);
+            slot.add(new Option(label, value));
+        }
+    }
+    masterId.addEventListener('change', updateTimes);
+    updateTimes();
+}

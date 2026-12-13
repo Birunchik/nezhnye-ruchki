@@ -6,16 +6,20 @@
 {
     var m = Massage.Get(item.Service);
     <h3>@m.Name · @m.Price ₽</h3>
-    <form asp-action="Book" method="post">
+    <form asp-action="Book" method="post" class="booking">
         <input type="hidden" name="id" value="@item.Id">
-        <select name="slot" required aria-label="Дата и время">
-            <option value="">Выберите время</option>
-            @foreach (DateTime slot in ViewBag.Slots)
+        <select name="masterId" required aria-label="Мастер">
+            <option value="">Выберите мастера</option>
+            @foreach (var master in Master.All)
             {
-                <option value="@slot.ToString("yyyy-MM-ddTHH:mm")">@slot.ToString("dd.MM в HH:mm")</option>
+                <option value="@master.Id">@master.Name · @master.Start:00–@master.End:00</option>
             }
         </select>
-        <button>Записаться</button>
+        <select name="slot" required disabled aria-label="Дата и время">
+            <option value="">Выберите время</option>
+        </select>
+        <button class="confirm" disabled>Записаться</button>
         <button formnovalidate asp-action="Remove">Убрать</button>
     </form>
 }
+<script type="application/json" id="times">@Json.Serialize(ViewBag.Slots)</script>

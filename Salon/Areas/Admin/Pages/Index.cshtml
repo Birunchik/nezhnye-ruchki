@@ -1,10 +1,19 @@
 @page
 @using Microsoft.AspNetCore.Authorization
+@using Salon.Models
 @attribute [Authorize(Roles = "admin")]
 @inject Salon.Data.ApplicationDbContext Db
 <h1>Расписание салона</h1>
-@foreach (var a in Db.Appointments.Where(a => a.Slot != null).OrderBy(a => a.Slot))
-{
-    <p>@a.Slot — @Salon.Models.Massage.Get(a.Service).Name — @a.Owner</p>
+@{
+    var appointments = Db.Appointments.Where(a => a.Slot != null)
+        .OrderBy(a => a.Slot).ToLookup(a => a.MasterId);
 }
-@if (!Db.Appointments.Any(a => a.Slot != null)) { <p>Пока нет записей.</p> }
+@foreach (var master in Master.All)
+{
+    <h3>@master.Name · @(master.Start):00–@(master.End):00</h3>
+    @if (!appointments.Contains(master.Id)) { <p>Пока нет записей.</p> }
+    @foreach (var a in appointments[master.Id])
+    {
+        <p>@a.Slot?.ToString("dd.MM.yyyy HH:mm") — @Massage.Get(a.Service).Name — @a.Owner</p>
+    }
+}

@@ -219,6 +219,11 @@ namespace Salon.DAL.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("MasterId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasDefaultValue(1);
+
                     b.Property<string>("Owner")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -227,11 +232,12 @@ namespace Salon.DAL.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime?>("Slot")
+                        .IsConcurrencyToken()
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Slot")
+                    b.HasIndex("MasterId", "Slot")
                         .IsUnique();
 
                     b.ToTable("Appointments");
