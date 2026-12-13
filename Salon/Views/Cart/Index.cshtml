@@ -12,7 +12,9 @@
             <option value="">Выберите мастера</option>
             @foreach (var master in Master.All)
             {
-                <option value="@master.Id">@master.Name · @master.Start:00–@master.End:00</option>
+                var chosen = Context.Request.Query["itemId"] == item.Id.ToString() &&
+                    Context.Request.Query["masterId"] == master.Id.ToString();
+                <option value="@master.Id" selected="@chosen">@master.Name · @master.Start:00–@master.End:00</option>
             }
         </select>
         <select name="slot" required disabled aria-label="Дата и время">

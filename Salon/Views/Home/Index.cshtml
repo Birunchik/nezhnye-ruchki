@@ -6,7 +6,7 @@
 <h1>Нежные<br>Ручки</h1>
 <a class="key big" href="#services">Записаться <i class="fa-solid fa-arrow-right"></i></a>
 <img class="smile" src="/images/avatar.svg" alt="">
-<button class="promo" onclick="document.querySelector('dialog').showModal()">ХИТ!<br><small>от 1500 ₽</small></button>
+<button class="promo" onclick="document.querySelector('dialog.paper').showModal()">ХИТ!<br><small>от 1500 ₽</small></button>
 </div></section>
 <div class="ticker"><div>@for(int i=0;i<5;i++){<span>★ СНИМАЕМ СТРЕСС &nbsp; ♥ &nbsp; РАЗМИНАЕМ СПИНКИ &nbsp; ✦ &nbsp; ЕЖЕДНЕВНО С 10 ДО 20 &nbsp; </span>}</div></div>
 <section class="window team" aria-labelledby="team-title">
@@ -15,8 +15,8 @@
         <h2 id="team-title">Наши действующие мастера</h2>
         <a class="key team-link" href="#services">К услугам ↓</a>
     </div>
-    <img src="/images/masters.png" width="2172" height="724" alt="Юи, Shadow Fiend, Сэм Альтман, Путешественник Итэр и бог Дагон">
-    <div class="names">@foreach(var master in Master.All){<span>@master.Name</span>}</div>
+    <partial name="_Masters"/>
+
 </section>
 <partial name="_Services" model="Massage.All"/>
 <dialog class="paper"><h2>★ Спина и шея ★</h2><p>Полчаса отдыха за 1500 ₽</p>

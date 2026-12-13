@@ -10,4 +10,4 @@
     
     <button>Войти</button>
 </form>
-<a asp-page="Register">Создать аккаунт</a>
+<a asp-route-returnUrl='@Request.Query["returnUrl"]' asp-page="Register">Создать аккаунт</a>

@@ -1,0 +1,32 @@
+<div class="roster">
+@foreach (var master in Master.All)
+{
+    var panel = $"profile-{master.Id}";
+    <button class="portrait" aria-haspopup="dialog" aria-controls="@panel"
+            style="--column:@((master.Id - 1) * 25)%">
+        <span class="photo"></span>
+        <span class="caption">@master.Name</span>
+    </button>
+    <dialog class="profile" id="@panel" aria-labelledby="title-@master.Id">
+        <form method="dialog" class="bar">
+            <span>☎ Мастер № @master.Id — Свойства</span>
+            <button aria-label="Закрыть" autofocus>×</button>
+        </form>
+        <div class="profile-body">
+            <span class="photo" style="--column:@((master.Id - 1) * 25)%"></span>
+            <div>
+                <h3 id="title-@master.Id">@master.Name</h3>
+                <p>@master.Bio</p>
+            </div>
+        </div>
+        <fieldset>
+            <legend>Расписание</legend>
+            <i class="fa-regular fa-clock"></i> Ежедневно с @(master.Start):00 до @(master.End):00
+        </fieldset>
+        <div class="actions">
+            <a class="key" asp-controller="Product" asp-action="Index" asp-route-masterId="@master.Id">Записаться</a>
+            <form method="dialog"><button>Отмена</button></form>
+        </div>
+    </dialog>
+}
+</div>

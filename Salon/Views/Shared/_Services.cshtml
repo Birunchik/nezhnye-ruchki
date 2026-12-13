@@ -1,5 +1,10 @@
 @model Massage[]
+@{ var selected = ViewBag.Master as Master; }
 <h2 id="services">✦ Наши услуги ✦</h2>
+@if (selected != null)
+{
+    <p class="text-center">Мастер — @selected.Name · <a href="/#team-title">Выбрать другого</a></p>
+}
 <div class="catalog">
 @foreach(var m in Model)
 {
@@ -13,10 +18,12 @@
             <strong>@m.Minutes мин · @m.Price ₽</strong>
             @if (User.Identity!.IsAuthenticated) {
                 <form method="post" asp-area="" asp-controller="Cart" asp-action="Add">
+                    <input type="hidden" name="masterId" value="@selected?.Id">
                     <button name="service" value="@m.Id">В корзину +</button>
                 </form>
             } else {
-                <a class="key" asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="/Product#service@(m.Id)">Войти и записаться</a>
+                var back = Url.Action("Index", "Product", new { masterId = selected?.Id }) + "#service" + m.Id;
+                <a class="key" asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@back">Войти и записаться</a>
             }
         </div>
     </article>

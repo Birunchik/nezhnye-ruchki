@@ -7,7 +7,11 @@ namespace Salon.Controllers;
 
 public class ProductController(ApplicationDbContext db) : Controller
 {
-    public IActionResult Index() => View(Massage.All);
+    public IActionResult Index(int? masterId)
+    {
+        ViewBag.Master = Master.All.FirstOrDefault(m => m.Id == masterId);
+        return View(Massage.All);
+    }
 
     [Authorize]
     public IActionResult UserProducts() => View(db.Appointments

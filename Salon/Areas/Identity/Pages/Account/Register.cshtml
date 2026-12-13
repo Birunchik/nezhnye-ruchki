@@ -11,4 +11,4 @@
     <input asp-for="Confirm" type="password" class="form-control mb-3" required autocomplete="new-password">
     <button>Зарегистрироваться</button>
 </form>
-<a asp-page="Login">Уже есть аккаунт? Войти</a>
+<a asp-route-returnUrl='@Request.Query["returnUrl"]' asp-page="Login">Уже есть аккаунт? Войти</a>

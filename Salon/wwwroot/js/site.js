@@ -25,3 +25,13 @@ for (const form of document.querySelectorAll('.booking')) {
     masterId.addEventListener('change', updateTimes);
     updateTimes();
 }
+for (const portrait of document.querySelectorAll('.portrait')) {
+    const profile = document.getElementById(portrait.getAttribute('aria-controls'));
+    portrait.onclick = () => profile.showModal();
+    profile.onclick = event => {
+        if (event.target !== profile) return;
+        const rect = profile.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right ||
+            event.clientY < rect.top || event.clientY > rect.bottom) profile.close();
+    };
+}

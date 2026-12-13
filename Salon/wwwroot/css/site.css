@@ -119,3 +119,34 @@ footer .container{gap:9px}footer i{font-size:15px}.paper{padding:14px}
 @keyframes jitter { 25% { translate: 1px -1px; } 75% { translate: -1px 1px; } }
 .names span { align-self: center; }
 @media (prefers-reduced-motion: reduce) { #services { animation: none; } }
+.roster { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); background:var(--ink); }
+.portrait, .portrait:hover {
+    padding:0; border:0; box-shadow:none; transform:none;
+    background:var(--ink); color:var(--cyan);
+    display:flex; flex-direction:column; align-items:stretch;
+}
+.photo { display:block; aspect-ratio:3/5; background:url(/images/masters.png) var(--column) center / 500% 100%; }
+.caption { margin:auto 0; padding:9px 0; font:bold clamp(12px,1.9vw,24px) monospace; text-decoration:underline; }
+.portrait:is(:hover,:focus-visible) .caption { color:var(--lime); }
+.portrait:is(:hover,:focus-visible) .photo { box-shadow:inset 0 0 0 4px var(--lime); }
+.profile {
+    width:min(480px,94vw); padding:4px; margin:auto; background:silver; color:black;
+    font:16px/1.35 Tahoma,Arial,sans-serif; border:3px outset #ddd; box-shadow:7px 7px #13042c;
+}
+.profile .bar { background:navy; color:white; font:bold 15px Tahoma; }
+.profile button,.profile .key {
+    background:silver; box-shadow:none; border:3px outset #eee;
+    padding:5px 16px; font:bold 15px Tahoma; color:black; transform:none;
+}
+.profile button:active,.profile .key:active { border-style:inset; }
+.profile .bar button { padding:0 4px; font:bold 18px/18px Arial; }
+.profile-body { display:grid; grid-template-columns:27% 1fr; gap:16px; padding:16px; }
+.profile-body .photo { border:3px inset white; }
+.profile-body h3 { font:bold 23px Tahoma; color:navy; }
+.profile-body p { margin:0; }
+.profile fieldset { margin:0 14px; padding:8px 12px 12px; border:2px groove white; }
+.profile legend { float:none; width:auto; padding:0 6px; font:bold 15px Tahoma; margin:0; }
+.profile .actions { display:flex; justify-content:center; gap:12px; padding:18px 0 12px; }
+.profile .key { outline:2px solid black; }
+.profile .key:hover { background:#eee; }
+@media(max-width:420px) { .profile-body { padding:10px; gap:10px; } }

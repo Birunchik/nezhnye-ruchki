@@ -26,12 +26,14 @@ public class CartController(ApplicationDbContext db) : Controller
         select DateTime.SpecifyKind(DateTime.Today.AddDays(day).AddHours(hour), DateTimeKind.Unspecified);
 
     [HttpPost]
-    public IActionResult Add(int service)
+    public IActionResult Add(int service, int? masterId)
     {
         if (!Massage.All.Any(m => m.Id == service)) return BadRequest();
-        db.Add(new Appointment { Owner = User.Identity!.Name!, Service = service });
+        if (masterId.HasValue && !Master.All.Any(m => m.Id == masterId)) return BadRequest();
+        var item = new Appointment { Owner = User.Identity!.Name!, Service = service };
+        db.Add(item);
         db.SaveChanges();
-        return RedirectToAction("Index");
+        return RedirectToAction("Index", new { itemId = item.Id, masterId });
     }
 
     [HttpPost]
@@ -59,3 +61,4 @@ public class CartController(ApplicationDbContext db) : Controller
         return RedirectToAction("UserProducts", "Product");
     }
 }
+
