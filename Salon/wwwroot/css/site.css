@@ -102,3 +102,20 @@ footer .container{gap:9px}footer i{font-size:15px}.paper{padding:14px}
     .team-heading { flex-direction: column; gap: 20px; text-align: center; }
     .team-link { font-size: 13px; padding: 6px 12px; }
 }
+.cardbody { position: relative; }
+.deal {
+    position: absolute;
+    top: 16px;
+    right: 8px;
+    background: var(--lime);
+    border: 2px solid;
+    padding: 5px;
+    box-shadow: 3px 3px var(--ink);
+    transform: rotate(12deg);
+    font: 900 14px Arial;
+}
+#services { animation: rock 1s ease-in-out infinite alternate, jitter .24s steps(2) infinite; }
+@keyframes rock { from { rotate: -2deg; } to { rotate: 2deg; } }
+@keyframes jitter { 25% { translate: 1px -1px; } 75% { translate: -1px 1px; } }
+.names span { align-self: center; }
+@media (prefers-reduced-motion: reduce) { #services { animation: none; } }

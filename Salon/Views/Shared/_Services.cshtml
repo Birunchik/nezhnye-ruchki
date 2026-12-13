@@ -6,6 +6,7 @@
     <article id="service@(m.Id)" class="window">
         <div class="bar">0@(m.Id). @m.Name <span>_ □ ×</span></div>
         <div class="cardbody">
+            @if (m.Id == 1) { <span class="deal">ВЫГОДНО</span> }
             <i class="fa-solid fa-@(m.Icon == "lotus" ? "spa" : m.Icon)"></i>
             <h3>@m.Name</h3>
             <p>@m.Description</p>

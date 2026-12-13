@@ -15,8 +15,8 @@
         <h2 id="team-title">Наши действующие мастера</h2>
         <a class="key team-link" href="#services">К услугам ↓</a>
     </div>
-    <img src="/images/masters.png" width="2172" height="724" alt="Героини K-ON! в форме салона">
-    <div class="names"><span>Юи</span><span>Мио</span><span>Рицу</span><span>Цумуги</span><span>Адзуса</span></div>
+    <img src="/images/masters.png" width="2172" height="724" alt="Юи, Shadow Fiend, Сэм Альтман, Путешественник Итэр и бог Дагон">
+    <div class="names">@foreach(var master in Master.All){<span>@master.Name</span>}</div>
 </section>
 <partial name="_Services" model="Massage.All"/>
 <dialog class="paper"><h2>★ Спина и шея ★</h2><p>Полчаса отдыха за 1500 ₽</p>
