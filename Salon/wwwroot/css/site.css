@@ -150,3 +150,20 @@ footer .container{gap:9px}footer i{font-size:15px}.paper{padding:14px}
 .profile .key { outline:2px solid black; }
 .profile .key:hover { background:#eee; }
 @media(max-width:420px) { .profile-body { padding:10px; gap:10px; } }
+@media (prefers-reduced-motion: no-preference) {
+    .catalog article { animation: float-card 2.8s ease-in-out infinite alternate; }
+    .catalog article:nth-child(2) { animation-delay:-1.8s; }
+    .catalog article:nth-child(3) { animation-delay:-3.6s; }
+    .catalog article:is(:hover,:focus-within) { animation-play-state:paused; box-shadow:5px 5px var(--cyan); }
+    .cardbody .fa-spa { animation: bloom 1.7s ease-in-out infinite alternate; }
+    .cardbody .fa-moon { animation: sway 2s ease-in-out infinite alternate; }
+    .cardbody .fa-bolt { animation: zap 1.9s infinite; }
+    .deal { animation: stamp 1.2s ease-in-out infinite alternate; }
+    .cardbody strong { animation: price 3s infinite; }
+}
+@keyframes float-card { from { translate:0 -4px; } to { translate:0 6px; } }
+@keyframes bloom { from { scale:.88; } to { scale:1.13; } }
+@keyframes sway { from { rotate:-20deg; } to { rotate:20deg; } }
+@keyframes zap { 68%,88% { transform:none; } 73%,83% { transform:translate(-3px,-6px) rotate(8deg); } 78% { transform:translate(3px,1px) rotate(-8deg); } }
+@keyframes stamp { to { rotate:-18deg; scale:1.08; } }
+@keyframes price { 75%,95% { translate:0; } 82% { translate:0 -5px; } 90% { translate:0 2px; } }
